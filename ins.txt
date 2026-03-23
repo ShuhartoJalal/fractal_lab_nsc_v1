@@ -1,0 +1,35 @@
+Colab open কর: https://colab.research.google.com
+New Notebook
+এই code run কর:
+from google.colab import files
+uploaded = files.upload()
+
+
+import zipfile
+
+with zipfile.ZipFile("fractal_lab_nsc.zip", 'r') as zip_ref:
+    zip_ref.extractall()
+
+
+
+
+folder এ ঢুক:
+import os
+os.chdir("fractal_lab_nsc")
+
+
+
+!pip install numba matplotlib
+!python run_benchmark.py
+
+
+
+import matplotlib.pyplot as plt
+
+methods = ["Basic", "NumPy", "Numba", "Parallel"]
+times = [t1, t2, t3, t4]  # manually input from output
+
+plt.bar(methods, times)
+plt.title("Performance Comparison")
+plt.ylabel("Time (seconds)")
+plt.show()
